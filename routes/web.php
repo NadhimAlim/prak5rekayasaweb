@@ -1,6 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
+use App\Models\Product;
+use Database\Seeders\ProductSeeder;
+use Database\Seeders\DatabaseSeeder;
+
 
 /*
 |--------------------------------------------------------------------------
