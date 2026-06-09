@@ -3,14 +3,23 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ContactController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
 
 // Halaman Utama (Welcome)
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Route Resource untuk Produk (Menghasilkan nama rute: products.index, products.create, dll)
+// Route Resource (Otomatis mencakup index, create, store, show, edit, update, destroy)
 Route::resource('products', ProductController::class);
-
-// Route Resource untuk Mahasiswa (Menghasilkan nama rute: mahasiswas.index, mahasiswas.create, dll)
 Route::resource('mahasiswas', MahasiswaController::class);
+
+// Route Manual untuk Formulir Kontak
+Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
